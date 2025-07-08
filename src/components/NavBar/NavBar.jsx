@@ -11,6 +11,7 @@ const NavBar = () => {
 
     const links = <>
         <li> <NavLink> Home </NavLink> </li>
+        <li> <NavLink> Courts</NavLink> </li>
         <li> <NavLink> About </NavLink> </li>
         <li> <NavLink> Contact </NavLink> </li>
         <li> <NavLink> Blog </NavLink> </li>
