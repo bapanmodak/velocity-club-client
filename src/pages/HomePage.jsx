@@ -1,5 +1,6 @@
 import React from 'react';
 import Hero from '../components/Hero/Hero';
+import About from './About';
 
 
 const HomePage = () => {
@@ -7,7 +8,8 @@ const HomePage = () => {
         <div>
 
             {/* Banner / Hero section */}
-            <Hero />
+            {/* <Hero /> */}
+            <About />
 
         </div>
     );

@@ -41,6 +41,7 @@ html[data-theme='light'] {
   --color-background: #ffffff;
 }
 body {
+  font-family: "Inter", sans-serif;
     /* background-color: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-family-body);

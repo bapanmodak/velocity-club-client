@@ -1,14 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import Slider from "react-slick"; // react-slick theke Slider import
+import Slider from "react-slick";
 import Button from '../Shared/Button';
 
-// Apnar image-gulo import korun
+
 import image1 from '../../assets/banner-image/image-1.png';
 import image2 from '../../assets/banner-image/image-2.png';
 import image3 from '../../assets/banner-image/image-3.png';
-import image4 from '../../assets/banner-image/image-4.png';
-import image5 from '../../assets/banner-image/image-5.png';
+// import image4 from '../../assets/banner-image/image-4.png';
+// import image5 from '../../assets/banner-image/image-5.png';
 
 
 const slideData = [
@@ -53,7 +53,7 @@ const Hero = () => {
         ),
     };
 
-    // Animation-er jonno variants (eger motoi)
+
     const itemVariants = {
         hidden: { y: 20, opacity: 0 },
         visible: { y: 0, opacity: 1, transition: { duration: 0.7, ease: 'easeOut' } },
