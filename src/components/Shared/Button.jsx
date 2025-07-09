@@ -7,29 +7,33 @@ const Button = ({
     size = 'md',
     disabled = false,
     type = 'button',
-    className = 'py-2 px-6 text-background rounded cursor-pointer border-0' // <-- Notun prop jog kora hoyeche
+    className = '' // Extra class jog korar jonno
 }) => {
 
-    const baseClasses = 'btn';
-    const variantClasses = {
-        primary: 'btn-primary',
-        accent: 'btn-accent',
-        ghost: 'btn-ghost',
-    };
-    const sizeClasses = {
-        sm: 'btn-sm',
-        md: 'btn-md',
-        lg: 'btn-lg',
+    // Shob button-er jonno common style
+    const baseStyle = 'font-bold cursor-pointer rounded-lg focus:outline-none focus:shadow-outline transition-transform transform hover:scale-105 duration-300 inline-block';
+
+    // Rong-er jonno alada style
+    const variantStyles = {
+        primary: 'bg-primary text-background',
+        accent: 'bg-accent text-white', // ধরে নিচ্ছি আপনার accent color আছে
+        ghost: 'bg-transparent text-primary hover:bg-gray-200 dark:hover:bg-gray-700',
     };
 
-    // Shob class-ke eksathe kora hoyeche ebong notun className-ke jog kora hoyeche
+    // Size-er jonno alada style
+    const sizeStyles = {
+        sm: 'py-2 px-4 text-sm',
+        md: 'py-3 px-6 text-base',
+        lg: 'py-4 px-8 text-lg',
+    };
+
+    // Shob class-ke eksathe kora
     const combinedClasses = [
-        baseClasses,
-        variantClasses[variant] || variantClasses.primary,
-        sizeClasses[size] || sizeClasses.md,
-        className // <-- Extra class-gulo ekhane jog hobe
+        baseStyle,
+        variantStyles[variant] || variantStyles.primary,
+        sizeStyles[size] || sizeStyles.md,
+        className
     ].join(' ');
-
 
     return (
         <button

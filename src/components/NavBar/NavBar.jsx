@@ -1,13 +1,19 @@
 import React, { useState } from 'react';
 import logo from '../../assets/logo.png';
 import { IoMdClose, IoMdMenu } from 'react-icons/io';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import Button from '../Shared/Button';
+import UseAuth from '../../hooks/UseAuth';
+import { toast } from 'react-toastify';
+
+
 
 
 const NavBar = () => {
 
     const [isOpen, setIsOpen] = useState(false);
+    const { user, logOut, setUser } = UseAuth();
+    const navigate = useNavigate();
 
     const links = <>
         <li> <NavLink> Home </NavLink> </li>
@@ -16,6 +22,21 @@ const NavBar = () => {
         <li> <NavLink> Contact </NavLink> </li>
         <li> <NavLink> Blog </NavLink> </li>
     </>
+
+
+    // Sign Out user
+    const handleSignOut = () => {
+        logOut()
+            .then(() => {
+                setUser(null);
+                toast("LogOut successful");
+                navigate("/");
+            })
+            .catch(error => {
+                toast(error)
+            })
+    }
+
 
     return (
         <div>
@@ -47,7 +68,7 @@ const NavBar = () => {
                 </div>
 
                 {/* NavBar */}
-                <nav className="">
+                <nav className="text-primary font-semibold">
                     <ul className="hidden md:flex gap-8 uppercase">
                         {links}
                     </ul>
@@ -55,18 +76,28 @@ const NavBar = () => {
                 </nav>
 
                 {/* Auth Buttons */}
-                <div className="space-x-6 *:sm:bg-primary **:md:bg-primary">
-                    {/* Login */}
-                    <Link>
-                        <Button>Login</Button>
-                    </Link>
-                    {/* register */}
-                    <Link className=''>
-                        <Button>Register</Button>
-                    </Link>
-                    {/* <Link className=''>
-                        <button className="bg-primary btn btn-sm md:btn border-0 md:border-0">Register</button>
-                    </Link> */}
+                <div className="">
+
+                    {
+                        user ? <div className="flex gap-6 items-center">
+                            {/* onClick={handleProfile} */}
+                            {/* user profile icon */}
+                            <img src={user?.photoURL} className='w-[35px] h-[35px] rounded-full cursor-pointer' alt="" data-tooltip-id="my-tooltip" data-tooltip-content={user.displayName} />
+                            {/* Sign out button */}
+                            <Button onClick={handleSignOut}>Sign Out</Button>
+                        </div> :
+
+                            <div className="space-x-6">
+                                {/* Login */}
+                                <Link to="/login">
+                                    <Button>Login</Button>
+                                </Link>
+                                {/* register */}
+                                <Link to="/register" className=''>
+                                    <Button>Register</Button>
+                                </Link>
+                            </div>
+                    }
                 </div>
 
             </div>
