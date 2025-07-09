@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Swal from 'sweetalert2';
 import UseAuth from '../hooks/UseAuth';
 import Button from '../components/Shared/Button';
+import { useForm } from 'react-hook-form';
 
 // Illustration component
 const LoginIllustration = () => (
@@ -20,6 +21,7 @@ const LoginPage = () => {
     const navigate = useNavigate();
     const location = useLocation();
     const from = location.state?.from?.pathname || "/";
+    const { register, handleSubmit, formState: { errors } } = useForm();
 
     // Framer Motion Variants (Register page-er motoi)
     const formVariants = {
@@ -41,25 +43,27 @@ const LoginPage = () => {
         visible: { y: 0, opacity: 1 },
     };
 
-    const handleLogin = async (event) => {
-        event.preventDefault();
-        const form = event.target;
-        const email = form.email.value;
-        const password = form.password.value;
+    const onSubmit = async ({ email, password }) => {
         try {
             await login(email, password);
             Swal.fire({
-                title: 'Logged In!',
-                text: 'Welcome back to Velocity Club!',
-                icon: 'success',
+                title: "Logged In!",
+                text: "Welcome back to Velocity Club!",
+                icon: "success",
                 timer: 2000,
                 showConfirmButton: false,
             });
             navigate(from, { replace: true });
         } catch (error) {
-            Swal.fire({ title: 'Login Failed', text: error.message, icon: 'error' });
+            Swal.fire({
+                title: "Login Failed",
+                text: error.message,
+                icon: "error",
+            });
         }
     };
+
+
 
     return (
         <div className="min-h-screen flex bg-background">
@@ -76,7 +80,7 @@ const LoginPage = () => {
                     animate="visible"
                     className="w-full max-w-md"
                 >
-                    <form onSubmit={handleLogin} className="bg-background dark:bg-gray-800 shadow-xl rounded-2xl px-8 pt-6 pb-8">
+                    <form onSubmit={handleSubmit(onSubmit)} className="bg-background dark:bg-gray-800 shadow-xl rounded-2xl px-8 pt-6 pb-8">
 
                         <motion.div variants={itemVariants} className="mb-8 text-center">
                             <h2 className="text-3xl font-bold font-display text-text">
@@ -84,12 +88,19 @@ const LoginPage = () => {
                             </h2>
                         </motion.div>
 
+                        {/* email */}
                         <div className="space-y-6">
                             <motion.div variants={itemVariants}>
                                 <label className="block text-text text-sm font-bold mb-2" htmlFor="email">
                                     Email Address
                                 </label>
-                                <input id="email" type="email" name="email" placeholder="your-email@example.com" required className="appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
+                                <input
+                                    {...register("email", { required: "Email is required" })}
+                                    id="email"
+                                    type="email"
+                                    name="email"
+                                    placeholder="your-email@example.com"
+                                    className="appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
                             </motion.div>
 
                             <motion.div variants={itemVariants}>
@@ -101,7 +112,24 @@ const LoginPage = () => {
                                         Forgot Password?
                                     </a>
                                 </div>
-                                <input id="password" type="password" name="password" placeholder="••••••••••••" required className="mt-2 appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
+                                <input
+                                    {...register("password", {
+                                        required: "Password is required",
+                                        minLength: {
+                                            value: 6,
+                                            message: "Password must be at least 6 characters"
+                                        },
+                                        pattern: {
+                                            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/,
+                                            message: "Must include capital, small letter & number"
+                                        }
+                                    })}
+                                    id="password"
+                                    type="password"
+                                    name="password"
+                                    placeholder="••••••••••••"
+                                    className="mt-2 appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
+                                {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>}
                             </motion.div>
                         </div>
 
