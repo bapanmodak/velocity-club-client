@@ -120,12 +120,25 @@ const RegisterPage = () => {
                             <motion.div variants={itemVariants}>
                                 <label className="block text-text text-sm font-bold mb-2" htmlFor="password">Password</label>
                                 <input
-                                    {...register("password", { required: "Password is required" })}
+                                    {...register("password", {
+                                        required: "Password is required",
+                                        minLength: {
+                                            value: 6,
+                                            message: "Password must be at least 6 characters"
+                                        },
+                                        pattern: {
+                                            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/,
+                                            message: "Must include capital, small letter & number"
+                                        }
+                                    })}
                                     id="password"
                                     type="password"
                                     name="password"
                                     placeholder="••••••••••••"
                                     className="appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
+                                {errors.password && (
+                                    <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
+                                )}
                             </motion.div>
                         </div>
                         {/* submit button */}
