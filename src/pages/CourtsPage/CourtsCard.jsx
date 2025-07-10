@@ -7,6 +7,9 @@ import ReactModal from 'react-modal';
 import Button from '../../components/Shared/Button';
 import UseAuth from '../../hooks/UseAuth';
 import { useNavigate } from 'react-router';
+import { motion, AnimatePresence } from 'framer-motion';
+import Swal from 'sweetalert2';
+import axios from 'axios';
 
 
 
@@ -44,13 +47,44 @@ const CourtsCard = ({ court }) => {
     };
 
     const onSubmit = (data) => {
+
         if (!selectTimeSlot) {
             alert("Please select a time slot first!");
-            return; // এখানেই ফাংশন শেষ করে দিন
+            return;
         }
-        alert('আপনার বুকিং রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!');
-        console.log("Form submitted ✅", data);
-        handleCloseModal();
+
+        const formData = {
+            ...data,
+            totalPrice,
+            timeSlot: selectTimeSlot,
+            courtName: name,
+            courtType: type,
+            bookingApplyDate: new Date().toLocaleString(),
+        }
+
+
+
+        axios.post("http://localhost:3000/bookings", formData)
+            .then(() => {
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Apply successful, Your booking is pending.",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                console.log("Form submitted ✅", formData);
+                handleCloseModal();
+            })
+            .catch(error => {
+                Swal.fire({
+                    position: "top-end",
+                    icon: "error",
+                    title: { error },
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            })
     };
 
     const handleSlotToggle = (e) => {
@@ -129,117 +163,125 @@ const CourtsCard = ({ court }) => {
                     onRequestClose={handleCloseModal}
                     contentLabel="Court Booking Modal"
                 >
-                    {/* Modal Header */}
-                    <div className="flex justify-between items-center p-6 border-b border-gray-200">
-                        <div>
-                            <h3 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-                                <MdSportsTennis className="text-blue-600" />
-                                {name}
-                            </h3>
-                            <p className="text-gray-600 mt-1">Complete your booking</p>
-                        </div>
-                        <button
-                            onClick={handleCloseModal}
-                            className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
-                        >
-                            <FaTimes className="text-gray-500 text-xl" />
-                        </button>
-                    </div>
-
-                    {/* Court Info */}
-                    <div className="p-3 md:p-6 bg-gradient-to-r from-blue-50 to-purple-50 mx-6 mt-6 rounded-xl border border-blue-200">
-                        <div className="flex items-center gap-3">
-                            <div className="p-3 bg-blue-600 rounded-full">
-                                <MdSportsTennis className="text-white text-xl" />
-                            </div>
+                    <motion.div
+                        key="modal"
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        transition={{ duration: 0.3, ease: 'easeInOut' }}
+                    >
+                        {/* Modal Header */}
+                        <div className="flex justify-between items-center p-6 border-b border-gray-200">
                             <div>
-                                <h4 className="font-semibold text-gray-800">Court Type</h4>
-                                <p className="text-blue-600 font-medium">{type}</p>
+                                <h3 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                                    <MdSportsTennis className="text-blue-600" />
+                                    {name}
+                                </h3>
+                                <p className="text-gray-600 mt-1">Complete your booking</p>
+                            </div>
+                            <button
+                                onClick={handleCloseModal}
+                                className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
+                            >
+                                <FaTimes className=" text-gray-500 text-xl" />
+                            </button>
+                        </div>
+
+                        {/* Court Info */}
+                        <div className="p-3 md:p-6 bg-gradient-to-r from-blue-50 to-purple-50 mx-6 mt-6 rounded-xl border border-blue-200">
+                            <div className="flex items-center gap-3">
+                                <div className="p-3 bg-blue-600 rounded-full">
+                                    <MdSportsTennis className="text-white text-xl" />
+                                </div>
+                                <div>
+                                    <h4 className="font-semibold text-gray-800">Court Type</h4>
+                                    <p className="text-blue-600 font-medium">{type}</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Booking Form */}
-                    <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-3 md:space-y-6">
-                        {/* Date Input */}
-                        <div className=" space-y-2 md:space-y-6">
-                            <label className=" text-sm font-semibold text-gray-700 flex items-center gap-2">
-                                <FaRegCalendarAlt className="text-purple-500" />
-                                Select Date
-                            </label>
-                            <input
-                                type="date"
-                                {...register("bookingDate", { required: "Date is required" })}
-                                className="w-full p-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all duration-300 mb-2"
-                            />
-                            {errors.bookingDate && (
-                                <p className="text-red-500 text-sm mt-1">{errors.bookingDate.message}</p>
+                        {/* Booking Form */}
+                        <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-3 md:space-y-6">
+                            {/* Date Input */}
+                            <div className=" space-y-2 md:space-y-6">
+                                <label className=" text-sm font-semibold text-gray-700 flex items-center gap-2">
+                                    <FaRegCalendarAlt className="text-purple-500" />
+                                    Select Date
+                                </label>
+                                <input
+                                    type="date"
+                                    {...register("bookingDate", { required: "Date is required" })}
+                                    className="w-full p-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all duration-300 mb-2"
+                                />
+                                {errors.bookingDate && (
+                                    <p className="text-red-500 text-sm mt-1">{errors.bookingDate.message}</p>
+                                )}
+                            </div>
+
+                            {/* Session Count */}
+                            <div className="space-y-2">
+                                <label className="block text-sm font-semibold text-gray-700">
+                                    Number of Sessions
+                                </label>
+                                <div className="flex items-center justify-center gap-4 p-4 bg-gray-50 rounded-xl mb-2">
+                                    <button
+                                        type="button"
+                                        onClick={handleDecrease}
+                                        className="p-1 md:p-3 bg-red-500 hover:bg-red-600 text-white rounded-full transition-colors duration-200 shadow-lg hover:shadow-xl"
+                                    >
+                                        <FaMinus className="text-lg" />
+                                    </button>
+                                    <span className="text-2xl font-bold text-gray-800 min-w-[3rem] text-center">
+                                        {slotCount}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={handleIncrease}
+                                        className="p-1 md:p-3 bg-green-500 hover:bg-green-600 text-white rounded-full transition-colors duration-200 shadow-lg hover:shadow-xl"
+                                    >
+                                        <FaPlus className="text-lg" />
+                                    </button>
+                                </div>
+                                <input
+                                    type="hidden"
+                                    {...register("slotCount", { required: "Choose one or above" })}
+                                />
+                            </div>
+
+                            {/* Selected Time Slot Display */}
+                            {selectTimeSlot && (
+                                <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200">
+                                    <div className="flex items-center gap-2">
+                                        <FaClock className="text-purple-500" />
+                                        <span className="font-semibold text-gray-700">Selected Time:</span>
+                                        <span className="text-purple-600 font-bold">{selectTimeSlot}</span>
+                                    </div>
+                                </div>
                             )}
-                        </div>
 
-                        {/* Session Count */}
-                        <div className="space-y-2">
-                            <label className="block text-sm font-semibold text-gray-700">
-                                Number of Sessions
-                            </label>
-                            <div className="flex items-center justify-center gap-4 p-4 bg-gray-50 rounded-xl mb-2">
-                                <button
-                                    type="button"
-                                    onClick={handleDecrease}
-                                    className="p-1 md:p-3 bg-red-500 hover:bg-red-600 text-white rounded-full transition-colors duration-200 shadow-lg hover:shadow-xl"
-                                >
-                                    <FaMinus className="text-lg" />
-                                </button>
-                                <span className="text-2xl font-bold text-gray-800 min-w-[3rem] text-center">
-                                    {slotCount}
+                            {/* Price Summary */}
+                            <div className="p-4 md:p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-lg font-semibold text-gray-700">Total Amount</span>
+                                    <div className="flex items-center gap-1 text-3xl font-bold text-green-600">
+                                        <FaRupeeSign className="text-2xl" />
+                                        {totalPrice}
+                                    </div>
+                                </div>
+                                <p className="text-sm text-gray-600 md:mt-2">
+                                    {slotCount} session{slotCount > 1 ? 's' : ''} × ₹{pricePerSession}
+                                </p>
+                            </div>
+
+                            {/* Submit Button */}
+                            <Button type="submit" className="w-full text-lg py-4">
+                                <span className="flex items-center justify-center gap-2">
+                                    <FaCalendarAlt />
+                                    Confirm Booking
                                 </span>
-                                <button
-                                    type="button"
-                                    onClick={handleIncrease}
-                                    className="p-1 md:p-3 bg-green-500 hover:bg-green-600 text-white rounded-full transition-colors duration-200 shadow-lg hover:shadow-xl"
-                                >
-                                    <FaPlus className="text-lg" />
-                                </button>
-                            </div>
-                            <input
-                                type="hidden"
-                                {...register("slotCount", { required: "Choose one or above" })}
-                            />
-                        </div>
-
-                        {/* Selected Time Slot Display */}
-                        {selectTimeSlot && (
-                            <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200">
-                                <div className="flex items-center gap-2">
-                                    <FaClock className="text-purple-500" />
-                                    <span className="font-semibold text-gray-700">Selected Time:</span>
-                                    <span className="text-purple-600 font-bold">{selectTimeSlot}</span>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Price Summary */}
-                        <div className="p-4 md:p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
-                            <div className="flex items-center justify-between">
-                                <span className="text-lg font-semibold text-gray-700">Total Amount</span>
-                                <div className="flex items-center gap-1 text-3xl font-bold text-green-600">
-                                    <FaRupeeSign className="text-2xl" />
-                                    {totalPrice}
-                                </div>
-                            </div>
-                            <p className="text-sm text-gray-600 md:mt-2">
-                                {slotCount} session{slotCount > 1 ? 's' : ''} × ₹{pricePerSession}
-                            </p>
-                        </div>
-
-                        {/* Submit Button */}
-                        <Button type="submit" className="w-full text-lg py-4">
-                            <span className="flex items-center justify-center gap-2">
-                                <FaCalendarAlt />
-                                Confirm Booking
-                            </span>
-                        </Button>
-                    </form>
+                            </Button>
+                        </form>
+                    </motion.div>
                 </ReactModal>
             </div>
         </div>
