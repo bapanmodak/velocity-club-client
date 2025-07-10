@@ -5,6 +5,7 @@ import HomePage from '../pages/HomePage';
 import MainLayout from '../Layouts/MainLayout';
 import LoginPage from '../pages/LoginPage';
 import RegisterPage from '../pages/RegisterPage.jsx';
+import CourtsPage from '../pages/CourtsPage/CourtsPage.jsx';
 
 export const router = createBrowserRouter(
     [
@@ -15,6 +16,10 @@ export const router = createBrowserRouter(
                 {
                     index: true,
                     element: <HomePage />
+                },
+                {
+                    path: "courts",
+                    element: <CourtsPage />
                 },
                 {
                     path: '/login',

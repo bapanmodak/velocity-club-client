@@ -7,6 +7,7 @@ import Button from '../Shared/Button';
 import image1 from '../../assets/banner-image/image-1.png';
 import image2 from '../../assets/banner-image/image-2.png';
 import image3 from '../../assets/banner-image/image-3.png';
+import { Link } from 'react-router';
 // import image4 from '../../assets/banner-image/image-4.png';
 // import image5 from '../../assets/banner-image/image-5.png';
 
@@ -86,9 +87,11 @@ const Hero = () => {
                                     {slide.subtext}
                                 </motion.p>
                                 <motion.div variants={itemVariants} className="mt-8">
-                                    <Button variant="primary" size="lg" className="text-lg">
-                                        Book a Court Now
-                                    </Button>
+                                    <Link to="/courts">
+                                        <Button variant="primary" size="lg" className="text-lg">
+                                            Book a Court Now
+                                        </Button>
+                                    </Link>
                                 </motion.div>
                             </motion.div>
                         </div>

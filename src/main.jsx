@@ -7,9 +7,10 @@ import AuthProvider from './context/AuthContext.jsx'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import 'leaflet/dist/leaflet.css';
-import Modal from 'react-modal';
+import ReactModal from 'react-modal'
+// import Modal from 'react-modal';
 
-Modal.setAppElement('#root');
+ReactModal.setAppElement('#root');
 
 
 createRoot(document.getElementById('root')).render(

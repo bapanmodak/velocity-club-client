@@ -1,0 +1,442 @@
+[
+  {
+    "id": "court1",
+    "name": "Tennis Court",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court2",
+    "name": "Badminton Court",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court3",
+    "name": "Squash Court #3",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court4",
+    "name": "Tennis Court #4",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court5",
+    "name": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court6",
+    "name": "Squash Court #6",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court7",
+    "name": "Tennis Court",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court8",
+    "name": "Badminton Court",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court9",
+    "name": "Squash Court",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court10",
+    "name": "Tennis Court",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court11",
+    "name": "Badminton Court",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court12",
+    "name": "Squash Court ",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court13",
+    "name": "Tennis Court",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court14",
+    "name": "Badminton Court",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court15",
+    "name": "Squash Court ",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court16",
+    "name": "Tennis Court ",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court17",
+    "name": "Badminton Court",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court18",
+    "name": "Squash Court",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court19",
+    "name": "Tennis Court ",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court20",
+    "name": "Badminton Court #20",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court21",
+    "name": "Squash Court #21",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court22",
+    "name": "Tennis Court #22",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court23",
+    "name": "Badminton Court #23",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court24",
+    "name": "Squash Court #24",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court25",
+    "name": "Tennis Court #25",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court26",
+    "name": "Badminton Court #26",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court27",
+    "name": "Squash Court #27",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court28",
+    "name": "Tennis Court #28",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court29",
+    "name": "Badminton Court #29",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court30",
+    "name": "Squash Court #30",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court31",
+    "name": "Tennis Court #31",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court32",
+    "name": "Badminton Court #32",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court33",
+    "name": "Squash Court #33",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court34",
+    "name": "Tennis Court #34",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court35",
+    "name": "Badminton Court #35",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court36",
+    "name": "Squash Court #36",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 400,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  },
+  {
+    "id": "court37",
+    "name": "Tennis Court #37",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 430,
+    "availableSlots": [
+      "6:00 AM - 7:00 AM",
+      "7:00 AM - 8:00 AM"
+    ]
+  },
+  {
+    "id": "court38",
+    "name": "Badminton Court #38",
+    "type": "Badminton",
+    "image": "https://i.ibb.co/nNHYHgkH/Badminton-Court.jpg",
+    "pricePerSession": 460,
+    "availableSlots": [
+      "8:00 AM - 9:00 AM",
+      "5:00 PM - 6:00 PM"
+    ]
+  },
+  {
+    "id": "court39",
+    "name": "Squash Court #39",
+    "type": "Squash",
+    "image": "https://i.ibb.co/HDWTS4js/product-jpeg.jpg",
+    "pricePerSession": 490,
+    "availableSlots": [
+      "6:00 PM - 7:00 PM",
+      "8:00 PM - 9:00 PM"
+    ]
+  },
+  {
+    "id": "court40",
+    "name": "Tennis Court #40",
+    "type": "Tennis",
+    "image": "https://i.ibb.co/VGL9D52/How-to-build-a-tennis-court-1440x1080.jpg",
+    "pricePerSession": 520,
+    "availableSlots": [
+      "9:00 AM - 10:00 AM",
+      "10:00 AM - 11:00 AM"
+    ]
+  }
+]
