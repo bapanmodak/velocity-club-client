@@ -3,7 +3,7 @@ import logo from '../../assets/logo.png';
 import { IoMdClose, IoMdMenu } from 'react-icons/io';
 import { Link, NavLink, useNavigate } from 'react-router';
 import Button from '../Shared/Button';
-import UseAuth from '../../hooks/UseAuth';
+import axiosInstance from '../../hooks/UseAuth';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import Modal from 'react-modal';
@@ -15,7 +15,7 @@ const NavBar = () => {
 
     const [isOpen, setIsOpen] = useState(false);
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-    const { user, logOut, setUser } = UseAuth();
+    const { user, logOut, setUser } = axiosInstance();
     const navigate = useNavigate();
     useEffect(() => {
         if (user) {

@@ -1,10 +1,10 @@
 import React from 'react';
-import UseAuth from '../hooks/UseAuth';
+import axiosInstance from '../hooks/UseAuth';
 import { Navigate } from 'react-router';
 
 const PrivateRoute = ({ children }) => {
 
-    const { user, loading } = UseAuth();
+    const { user, loading } = axiosInstance();
 
     if (loading) {
         return <p>Loading.....</p>

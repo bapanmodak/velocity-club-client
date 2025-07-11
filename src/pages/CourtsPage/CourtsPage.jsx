@@ -1,23 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import CourtsCard from './CourtsCard';
 import Pagination from '../../components/Shared/Pagination';
-
+import { useQuery } from '@tanstack/react-query';
+import useAxiosSecure from '../../hooks/UseAxiosSecure';
 
 const CourtsPage = () => {
-    const [courts, setCourts] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
-    const [courtsPerPage] = useState(12);
+    const courtsPerPage = 12;
+    const axiosSecure = useAxiosSecure();
 
-    useEffect(() => {
-        fetch("/data/courtsData.json")
-            .then(res => res.json())
-            .then(data => setCourts(data));
-    }, []);
+    const { data: courts = [], isLoading, error } = useQuery({
+        queryKey: ["courts"],
+        queryFn: async () => {
+            const res = await axiosSecure.get("/courts");
+            return res.data;
+        }
+    });
 
+    if (isLoading) return <p className="text-center">Loading...</p>;
+    if (error) return <p className="text-center text-red-500">Error: {error.message}</p>;
+
+    // Pagination Logic
     const indexOfLastCourt = currentPage * courtsPerPage;
     const indexOfFirstCourt = indexOfLastCourt - courtsPerPage;
     const currentCourts = courts.slice(indexOfFirstCourt, indexOfLastCourt);
-
 
     const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
@@ -26,23 +32,25 @@ const CourtsPage = () => {
             <h1 className="text-3xl font-bold text-center mb-8">Available Courts</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {
-
                     currentCourts.length > 0 ? (
-                        currentCourts.map(court => <CourtsCard key={court.id} court={court} />)
+                        currentCourts.map(court => (
+                            <CourtsCard key={court._id} court={court} />
+                        ))
                     ) : (
-                        <p className="text-center col-span-full">Loading courts...</p>
+                        <p className="text-center col-span-full">No courts found.</p>
                     )
                 }
             </div>
 
-
             {courts.length > courtsPerPage && (
-                <Pagination
-                    itemsPerPage={courtsPerPage}
-                    totalItems={courts.length}
-                    paginate={paginate}
-                    currentPage={currentPage}
-                />
+                <div className="mt-10">
+                    <Pagination
+                        itemsPerPage={courtsPerPage}
+                        totalItems={courts.length}
+                        paginate={paginate}
+                        currentPage={currentPage}
+                    />
+                </div>
             )}
         </div>
     );

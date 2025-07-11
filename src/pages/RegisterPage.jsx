@@ -2,15 +2,18 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router';
 import { motion } from 'framer-motion';
 import Swal from 'sweetalert2';
-import UseAuth from '../hooks/UseAuth';
 import Button from '../components/Shared/Button';
 import { useForm } from 'react-hook-form';
+import SocialLogin from '../components/Shared/SocialLogin';
+import useAxios from '../hooks/UseAxios';
+import UseAuth from '../hooks/UseAuth';
 
 
 const RegisterPage = () => {
     const { createUser, updateUser } = UseAuth();
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors } } = useForm();
+    const axiosInstance = useAxios();
 
     // Framer Motion Variants
     const formVariants = {
@@ -35,6 +38,18 @@ const RegisterPage = () => {
     const onSubmit = async (data) => {
         try {
             const { name, photoURL, email, password } = data;
+            // update userInfo in the database
+            const userInfo = {
+                email: data.email,
+                role: "user",
+                created_at: new Date().toISOString(),
+                last_log_id: new Date().toISOString(),
+            }
+
+            const userRes = await axiosInstance.post("/users", userInfo)
+            console.log(userRes.data);
+
+
             await createUser(email, password);
             await updateUser({ displayName: name, photoURL });
             Swal.fire("Success!", "Account created successfully", "success");
@@ -64,14 +79,14 @@ const RegisterPage = () => {
 
             {/* Right Column (Register Form) */}
             <div className="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8">
-                <div className="w-full max-w-md">
+                <div className="w-full max-w-md bg-background dark:bg-gray-800 shadow-xl rounded-2xl px-8 pt-6 pb-8">
                     {/* form */}
                     <motion.form
                         onSubmit={handleSubmit(onSubmit)}
                         variants={formVariants}
                         initial="hidden"
                         animate="visible"
-                        className="bg-background dark:bg-gray-800 shadow-xl rounded-2xl px-8 pt-6 pb-8"
+                        className=""
                     >
                         <motion.div variants={itemVariants} className="mb-8 text-center">
                             <h2 className="text-3xl font-bold font-display text-text">
@@ -149,13 +164,17 @@ const RegisterPage = () => {
                         </motion.div>
 
                         {/* redirect to sign in page */}
-                        <motion.p variants={itemVariants} className="text-center text-text/80 mt-6">
-                            Already have an account?{' '}
-                            <Link to="/login" className="font-bold text-primary hover:underline">
-                                Sign In
-                            </Link>
-                        </motion.p>
+
                     </motion.form>
+                    <motion.div variants={itemVariants} className="mt-8">
+                        <SocialLogin />
+                    </motion.div>
+                    <motion.p variants={itemVariants} className="text-center text-text/80 mt-6">
+                        Already have an account?{' '}
+                        <Link to="/login" className="font-bold text-primary hover:underline">
+                            Sign In
+                        </Link>
+                    </motion.p>
                 </div>
             </div>
         </div>

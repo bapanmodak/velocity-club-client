@@ -2,9 +2,10 @@ import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Swal from 'sweetalert2';
-import UseAuth from '../hooks/UseAuth';
+import axiosInstance from '../hooks/UseAuth';
 import Button from '../components/Shared/Button';
 import { useForm } from 'react-hook-form';
+import SocialLogin from '../components/Shared/SocialLogin';
 
 // Illustration component
 const LoginIllustration = () => (
@@ -17,7 +18,7 @@ const LoginIllustration = () => (
 );
 
 const LoginPage = () => {
-    const { login } = UseAuth();
+    const { login } = axiosInstance();
     const navigate = useNavigate();
     const location = useLocation();
     const from = location.state?.from?.pathname || "/";
@@ -80,72 +81,79 @@ const LoginPage = () => {
                     animate="visible"
                     className="w-full max-w-md"
                 >
-                    <form onSubmit={handleSubmit(onSubmit)} className="bg-background dark:bg-gray-800 shadow-xl rounded-2xl px-8 pt-6 pb-8">
+                    <div className="bg-background dark:bg-gray-800 shadow-xl rounded-2xl px-8 pt-6 pb-8">
+                        <form onSubmit={handleSubmit(onSubmit)}>
 
-                        <motion.div variants={itemVariants} className="mb-8 text-center">
-                            <h2 className="text-3xl font-bold font-display text-text">
-                                Welcome Back!
-                            </h2>
-                        </motion.div>
-
-                        {/* email */}
-                        <div className="space-y-6">
-                            <motion.div variants={itemVariants}>
-                                <label className="block text-text text-sm font-bold mb-2" htmlFor="email">
-                                    Email Address
-                                </label>
-                                <input
-                                    {...register("email", { required: "Email is required" })}
-                                    id="email"
-                                    type="email"
-                                    name="email"
-                                    placeholder="your-email@example.com"
-                                    className="appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
+                            <motion.div variants={itemVariants} className="mb-8 text-center">
+                                <h2 className="text-3xl font-bold font-display text-text">
+                                    Welcome Back!
+                                </h2>
                             </motion.div>
 
-                            <motion.div variants={itemVariants}>
-                                <div className="flex justify-between items-center">
-                                    <label className="block text-text text-sm font-bold" htmlFor="password">
-                                        Password
+                            {/* email */}
+                            <div className="space-y-6">
+                                <motion.div variants={itemVariants}>
+                                    <label className="block text-text text-sm font-bold mb-2" htmlFor="email">
+                                        Email Address
                                     </label>
-                                    <a href="#" className="inline-block align-baseline font-bold text-sm text-primary hover:text-opacity-80">
-                                        Forgot Password?
-                                    </a>
-                                </div>
-                                <input
-                                    {...register("password", {
-                                        required: "Password is required",
-                                        minLength: {
-                                            value: 6,
-                                            message: "Password must be at least 6 characters"
-                                        },
-                                        pattern: {
-                                            value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/,
-                                            message: "Must include capital, small letter & number"
-                                        }
-                                    })}
-                                    id="password"
-                                    type="password"
-                                    name="password"
-                                    placeholder="••••••••••••"
-                                    className="mt-2 appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
-                                {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>}
+                                    <input
+                                        {...register("email", { required: "Email is required" })}
+                                        id="email"
+                                        type="email"
+                                        name="email"
+                                        placeholder="your-email@example.com"
+                                        className="appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
+                                </motion.div>
+
+                                <motion.div variants={itemVariants}>
+                                    <div className="flex justify-between items-center">
+                                        <label className="block text-text text-sm font-bold" htmlFor="password">
+                                            Password
+                                        </label>
+                                        <a href="#" className="inline-block align-baseline font-bold text-sm text-primary hover:text-opacity-80">
+                                            Forgot Password?
+                                        </a>
+                                    </div>
+                                    <input
+                                        {...register("password", {
+                                            required: "Password is required",
+                                            minLength: {
+                                                value: 6,
+                                                message: "Password must be at least 6 characters"
+                                            },
+                                            pattern: {
+                                                value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/,
+                                                message: "Must include capital, small letter & number"
+                                            }
+                                        })}
+                                        id="password"
+                                        type="password"
+                                        name="password"
+                                        placeholder="••••••••••••"
+                                        className="mt-2 appearance-none border border-gray-300 dark:border-gray-600 rounded-lg w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 text-text leading-tight focus:outline-none focus:ring-2 focus:ring-primary" />
+                                    {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>}
+                                </motion.div>
+                            </div>
+
+                            <motion.div variants={itemVariants} className="mt-8">
+                                <Button type="submit" className="w-full">
+                                    Sign In
+                                </Button>
                             </motion.div>
-                        </div>
 
+
+
+                        </form>
                         <motion.div variants={itemVariants} className="mt-8">
-                            <Button type="submit" className="w-full">
-                                Sign In
-                            </Button>
+                            <SocialLogin />
                         </motion.div>
-
                         <motion.p variants={itemVariants} className="text-center text-text/80 mt-6">
                             Don't have an account?{' '}
                             <Link to="/register" className="font-bold text-primary hover:underline">
                                 Sign Up
                             </Link>
                         </motion.p>
-                    </form>
+                    </div>
                 </motion.div>
             </div>
         </div>

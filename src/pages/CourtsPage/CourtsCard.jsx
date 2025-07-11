@@ -5,7 +5,7 @@ import { HiSparkles } from 'react-icons/hi';
 import { useForm } from 'react-hook-form';
 import ReactModal from 'react-modal';
 import Button from '../../components/Shared/Button';
-import UseAuth from '../../hooks/UseAuth';
+import axiosInstance from '../../hooks/UseAuth';
 import { useNavigate } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
 import Swal from 'sweetalert2';
@@ -15,7 +15,7 @@ import axios from 'axios';
 
 
 const CourtsCard = ({ court }) => {
-    const { user } = UseAuth();
+    const { user } = axiosInstance();
     const navigate = useNavigate();
     const { name, type, image, pricePerSession, availableSlots } = court;
     const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -60,6 +60,9 @@ const CourtsCard = ({ court }) => {
             courtName: name,
             courtType: type,
             bookingApplyDate: new Date().toLocaleString(),
+            email: user.email,
+            UserName: user.displayName,
+            status: "pending",
         }
 
 
