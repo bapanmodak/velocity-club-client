@@ -61,7 +61,7 @@ export const router = createBrowserRouter(
                     element: <PendingBookings />
                 },
                 {
-                    path: "pendingBookings",
+                    path: "manageBookings",
                     element: <ManageBookingsPage />
                 },
             ]

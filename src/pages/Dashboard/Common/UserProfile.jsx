@@ -1,39 +1,83 @@
-// src/pages/Dashboard/User/UserProfile.jsx
-
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
+import { FiMail, FiAward, FiCalendar } from 'react-icons/fi';
 import UseAuth from '../../../hooks/UseAuth';
+import UseAxiosSecure from '../../../hooks/UseAxiosSecure';
 
 const UserProfile = () => {
-    const { user } = UseAuth();
-    const [userInfo, setUserInfo] = useState(null);
+    const { user, loading: authLoading } = UseAuth();
+    const axiosSecure = UseAxiosSecure();
 
-    useEffect(() => {
-        if (user?.email) {
-            axios.get(`http://localhost:5000/users/${user.email}`)
-                .then(res => setUserInfo(res.data))
-                .catch(err => console.log(err));
+
+    const { data: dbUser, isLoading: isDbUserLoading } = useQuery({
+        queryKey: ['userProfile', user?.email],
+        enabled: !authLoading && !!user?.email,
+        queryFn: async () => {
+            const res = await axiosSecure.get(`/users/profile/${user.email}`);
+            return res.data;
         }
-    }, [user]);
+    }); console.log(dbUser);
 
-    if (!userInfo) return <p className="text-center mt-10">লোড হচ্ছে...</p>;
+    // Loading State
+    if (authLoading || isDbUserLoading) {
+        return <div className="text-center mt-10"><span className="loading loading-spinner loading-lg"></span></div>;
+    }
 
     return (
-        <div className="max-w-xl mx-auto bg-white shadow-md p-6 rounded-lg">
-            <div className="flex flex-col items-center">
-                <img
-                    src={userInfo.photo || 'https://i.ibb.co/2n0vTkm/default-user.png'}
-                    alt="User"
-                    className="w-28 h-28 rounded-full mb-4 border-4 border-blue-400"
-                />
-                <h2 className="text-2xl font-bold">{userInfo.name}</h2>
-                <p className="text-gray-600">{userInfo.email}</p>
-                <p className="mt-2 text-sm text-gray-500">
-                    নিবন্ধনের তারিখ: {new Date(userInfo.createdAt).toLocaleDateString('bn-BD')}
-                </p>
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+        >
+            <div className="max-w-2xl mx-auto bg-background dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
+                {/* Profile Header Banner */}
+                <div className="bg-primary h-24"></div>
+
+                {/* Profile Avatar & Name */}
+                <div className="px-6 -mt-16">
+                    <div className="flex justify-center">
+                        <img
+                            src={user?.photoURL || 'https://i.ibb.co/2n0vTkm/default-user.png'}
+                            alt="User Profile"
+                            className="w-28 h-28 rounded-full border-4 border-background dark:border-gray-800 shadow-lg"
+                        />
+                    </div>
+                    <div className="text-center mt-4 pb-6 border-b border-gray-200 dark:border-gray-700">
+                        <h2 className="text-3xl font-bold font-display text-text">{dbUser?.name || user?.displayName}</h2>
+                        <p className="text-text/70">{dbUser?.email}</p>
+
+                        {/* Role Badge */}
+                        <div className="mt-4">
+                            <span className="inline-block bg-primary/20 text-primary font-semibold px-4 py-1 rounded-full text-sm uppercase">
+                                {dbUser?.role}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Profile Details */}
+                <div className="p-6 space-y-4">
+                    <h3 className="font-bold text-lg text-text">User Information</h3>
+                    <div className="text-text/90 space-y-3">
+                        <div className="flex items-center gap-3">
+                            <FiMail className="text-primary" />
+                            <span>Email: {user?.email}</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <FiAward className="text-primary" />
+                            <span>Role: <span className="font-semibold capitalize">{dbUser?.role}</span></span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <FiCalendar className="text-primary" />
+                            <span>Member Since: {new Date(dbUser?.created_at).toLocaleDateString('en-GB')}</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </motion.div>
     );
 };
 
 export default UserProfile;
+
