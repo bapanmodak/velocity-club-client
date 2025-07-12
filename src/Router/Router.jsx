@@ -16,6 +16,7 @@ import AdminRoute from '../routes/AdminRoute.jsx';
 import ManageMembers from '../pages/Dashboard/DashBoardHome/Admin/ManageMembers.jsx';
 import ManageUsersPage from '../pages/Dashboard/DashBoardHome/Admin/ManageUsersPage.jsx';
 import ApprovedBookings from '../pages/Dashboard/MemberDashboard/ApprovedBookings.jsx';
+import ManageCourts from '../pages/Dashboard/DashBoardHome/Admin/ManageCourts/ManageCourts.jsx';
 
 
 export const router = createBrowserRouter(
@@ -70,6 +71,10 @@ export const router = createBrowserRouter(
                     element: <AdminRoute><ManageBookingsPage /></AdminRoute>
                 },
                 {
+                    path: "manageCourts",
+                    element: <AdminRoute><ManageCourts /></AdminRoute>
+                },
+                {
                     path: "manageMembers",
                     element: <ManageMembers />
                 },
@@ -81,6 +86,7 @@ export const router = createBrowserRouter(
                     path: "approveBookings",
                     element: <ApprovedBookings />
                 },
+
             ]
         }
     ]

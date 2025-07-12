@@ -4,8 +4,9 @@ import { NavLink, Link } from 'react-router-dom';
 import useRole from '../../hooks/useRole'; // Amader toiri kora role hook
 import { FiGrid, FiUsers, FiLogOut, FiHome, FiUser, FiDollarSign, FiAward, FiTag, FiFileText, FiClipboard } from 'react-icons/fi';
 import logo from '../../assets/logo.png';
-import UseAuth from '../../hooks/useAuth';
+
 import { ClipboardCheck } from 'lucide-react';
+import UseAuth from '../../hooks/UseAuth';
 
 
 const Sidebar = () => {
@@ -42,14 +43,15 @@ const Sidebar = () => {
         <>
             <li><NavLink to="/dashboard/admin-profile" className={navLinkClass}><FiAward /> Admin Profile</NavLink></li>
             <li><NavLink to="/dashboard/manageUsers" className={navLinkClass}><FiUsers /> Manage Users</NavLink></li>
-            <li><NavLink to="/dashboard/manageBookings" className={navLinkClass}><FiUsers /> Manage Bookings</NavLink></li>
+            <li><NavLink to="/dashboard/manageBookings" className={navLinkClass}><FiUsers />  Bookings approval</NavLink></li>
+            <li><NavLink to="/dashboard/manageCourts" className={navLinkClass}><FiUsers /> Manage Courts</NavLink></li>
             <li><NavLink to="/dashboard/manageMembers" className={navLinkClass}><FiUsers /> Manage Members</NavLink></li>
             {/* Apni ekhane baki admin link-gulo jog korben */}
         </>
     );
 
     return (
-        <div className="flex flex-col h-full bg-gray-800 text-gray-300">
+        <div className="flex flex-col h-full bg-gray-800 text-gray-300 fixed">
             {/* Logo */}
             <div className="p-4 border-b border-gray-700">
                 <Link to="/" className="flex items-center gap-2">
@@ -59,7 +61,7 @@ const Sidebar = () => {
             </div>
 
             {/* Navigation Links */}
-            <nav className="flex-grow p-4">
+            <nav className="flex-grow p-4 ">
                 <ul className="space-y-2">
                     {/* 3. isLoading state bebohar kore loading dekhano */}
                     {isLoading ? (
