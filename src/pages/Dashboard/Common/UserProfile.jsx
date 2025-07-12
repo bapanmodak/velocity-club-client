@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import axiosInstance from '../../../../hooks/UseAuth';
+import UseAuth from '../../../hooks/UseAuth';
 
 const UserProfile = () => {
-    const { user } = axiosInstance();
+    const { user } = UseAuth();
     const [userInfo, setUserInfo] = useState(null);
 
     useEffect(() => {

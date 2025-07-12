@@ -19,8 +19,8 @@ const Sidebar = () => {
     const userLinks = (
         <>
             {/* <li><NavLink to="/dashboard/my-bookings" className={({ isActive }) => isActive ? 'bg-primary text-white' : ''}><FiClipboard /> My Bookings</NavLink></li> */}
-            <li><NavLink to="myBookings">Pending Bookings</NavLink></li>
-            <li><NavLink>Pending Bookings</NavLink></li>
+            <li><NavLink to="myBookings">My Pending Bookings</NavLink></li>
+            <li><NavLink to="pendingBookings">Pending Bookings</NavLink></li>
             <li><NavLink>Successful Bookings</NavLink></li>
 
         </>

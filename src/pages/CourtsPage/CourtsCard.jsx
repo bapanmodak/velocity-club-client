@@ -5,17 +5,17 @@ import { HiSparkles } from 'react-icons/hi';
 import { useForm } from 'react-hook-form';
 import ReactModal from 'react-modal';
 import Button from '../../components/Shared/Button';
-import axiosInstance from '../../hooks/UseAuth';
-import { useNavigate } from 'react-router';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router';
+import { motion } from 'framer-motion';
 import Swal from 'sweetalert2';
-import axios from 'axios';
+import UseAxiosSecure from '../../hooks/UseAxiosSecure';
+import UseAuth from '../../hooks/UseAuth';
 
 
 
 
 const CourtsCard = ({ court }) => {
-    const { user } = axiosInstance();
+    const { user } = UseAuth();
     const navigate = useNavigate();
     const { name, type, image, pricePerSession, availableSlots } = court;
     const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -23,6 +23,9 @@ const CourtsCard = ({ court }) => {
     const [totalPrice, setTotalPrice] = useState(0);
     const { register, handleSubmit, formState: { errors }, setValue } = useForm();
     const [selectTimeSlot, setSelectTimeSlot] = useState("");
+    const axiosSecure = UseAxiosSecure();
+    const location = useLocation();
+    const from = location.state?.from || "/"
 
     useEffect(() => {
         setTotalPrice(slotCount * pricePerSession);
@@ -65,9 +68,7 @@ const CourtsCard = ({ court }) => {
             status: "pending",
         }
 
-
-
-        axios.post("http://localhost:3000/bookings", formData)
+        axiosSecure.post("/bookings", formData)
             .then(() => {
                 Swal.fire({
                     position: "top-end",
@@ -77,13 +78,14 @@ const CourtsCard = ({ court }) => {
                     timer: 1500
                 });
                 console.log("Form submitted ✅", formData);
+                navigate(from)
                 handleCloseModal();
             })
             .catch(error => {
                 Swal.fire({
                     position: "top-end",
                     icon: "error",
-                    title: { error },
+                    title: error?.response?.data?.message || error.message || "Something went wrong",
                     showConfirmButton: false,
                     timer: 1500
                 });

@@ -8,9 +8,10 @@ import RegisterPage from '../pages/RegisterPage.jsx';
 import CourtsPage from '../pages/CourtsPage/CourtsPage.jsx';
 import DashboardLayout from '../layouts/DashboardLayout.jsx';
 import PrivateRoute from '../routes/PrivateRoute.jsx';
-import UserProfile from '../pages/Dashboard/DashBoardHome/User/UserProfile.jsx';
 import DashboardWelcome from '../pages/Dashboard/DashboardWelcome.jsx';
 import PendingBookings from '../pages/Dashboard/MyBookings/MyBookings.jsx';
+import UserProfile from '../pages/Dashboard/Common/UserProfile.jsx';
+import ManageBookingsPage from '../pages/Dashboard/DashBoardHome/Admin/ManageBookingsPage.jsx';
 
 export const router = createBrowserRouter(
     [
@@ -52,13 +53,17 @@ export const router = createBrowserRouter(
                     element: <DashboardWelcome />
                 },
                 {
-                    path: "my-Profile",
+                    path: "myProfile",
                     element: <UserProfile />
                 },
                 {
                     path: "myBookings",
                     element: <PendingBookings />
-                }
+                },
+                {
+                    path: "pendingBookings",
+                    element: <ManageBookingsPage />
+                },
             ]
         }
     ]

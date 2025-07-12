@@ -4,7 +4,6 @@ import UseAxiosSecure from '../../../hooks/UseAxiosSecure';
 import UseAuth from '../../../hooks/UseAuth';
 import Swal from 'sweetalert2';
 import { toast } from 'react-toastify';
-// import toast from 'react-hot-toast';
 
 const PendingBookings = () => {
     const { user } = UseAuth();
@@ -14,7 +13,6 @@ const PendingBookings = () => {
         queryKey: ["pending-bookings", user.email],
         queryFn: async () => {
             const res = await axiosSecure.get(`/bookings?email=${user.email}`);
-            // ✅ শুধু pending status গুলো filter করলাম
             return res.data.filter(b => b.status === "pending");
         }
     });
@@ -31,8 +29,14 @@ const PendingBookings = () => {
         if (confirm.isConfirmed) {
             try {
                 const res = await axiosSecure.delete(`/bookings/${id}`);
-                if (res.data.deletedCount > 0) {
-                    toast.success('Booking cancelled successfully');
+                if (res.data.deletedCount) {
+                    Swal.fire({
+                        title: "Deleted!",
+                        text: "Your Booking hs been deleted.",
+                        icon: "success",
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
                     refetch(); // update UI
                 }
             } catch (err) {

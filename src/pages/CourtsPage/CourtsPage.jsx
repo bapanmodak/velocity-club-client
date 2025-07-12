@@ -2,17 +2,17 @@ import React, { useState } from 'react';
 import CourtsCard from './CourtsCard';
 import Pagination from '../../components/Shared/Pagination';
 import { useQuery } from '@tanstack/react-query';
-import useAxiosSecure from '../../hooks/UseAxiosSecure';
+import useAxios from '../../hooks/UseAxios';
 
 const CourtsPage = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const courtsPerPage = 12;
-    const axiosSecure = useAxiosSecure();
+    const axiosInstance = useAxios()
 
     const { data: courts = [], isLoading, error } = useQuery({
         queryKey: ["courts"],
         queryFn: async () => {
-            const res = await axiosSecure.get("/courts");
+            const res = await axiosInstance.get("/courts");
             return res.data;
         }
     });

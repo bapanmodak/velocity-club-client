@@ -40,6 +40,8 @@ const RegisterPage = () => {
             const { name, photoURL, email, password } = data;
             // update userInfo in the database
             const userInfo = {
+                name: name,
+                photoURL: photoURL,
                 email: data.email,
                 role: "user",
                 created_at: new Date().toISOString(),
