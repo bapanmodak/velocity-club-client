@@ -4,7 +4,9 @@ import { NavLink, Link } from 'react-router-dom';
 import useRole from '../../hooks/useRole'; // Amader toiri kora role hook
 import { FiGrid, FiUsers, FiLogOut, FiHome, FiUser, FiDollarSign, FiAward, FiTag, FiFileText, FiClipboard } from 'react-icons/fi';
 import logo from '../../assets/logo.png';
-import UseAuth from '../../hooks/UseAuth';
+import UseAuth from '../../hooks/useAuth';
+import { ClipboardCheck } from 'lucide-react';
+
 
 const Sidebar = () => {
     // 1. useAuth hook sothikbhabe call kora
@@ -29,13 +31,19 @@ const Sidebar = () => {
     );
 
     const memberLinks = (
-        <li><NavLink to="/dashboard/payment-history" className={navLinkClass}><FiDollarSign /> Payment History</NavLink></li>
+        <>
+            <li><NavLink to="/dashboard/payment-history" className={navLinkClass}><FiDollarSign /> Payment History</NavLink></li>
+            <li><NavLink to="/dashboard/approveBookings" className={navLinkClass}><ClipboardCheck /> Approve Bookings</NavLink></li>
+        </>
+
     );
 
     const adminLinks = (
         <>
             <li><NavLink to="/dashboard/admin-profile" className={navLinkClass}><FiAward /> Admin Profile</NavLink></li>
-            <li><NavLink to="/dashboard/manage-users" className={navLinkClass}><FiUsers /> Manage Users</NavLink></li>
+            <li><NavLink to="/dashboard/manageUsers" className={navLinkClass}><FiUsers /> Manage Users</NavLink></li>
+            <li><NavLink to="/dashboard/manageBookings" className={navLinkClass}><FiUsers /> Manage Bookings</NavLink></li>
+            <li><NavLink to="/dashboard/manageMembers" className={navLinkClass}><FiUsers /> Manage Members</NavLink></li>
             {/* Apni ekhane baki admin link-gulo jog korben */}
         </>
     );

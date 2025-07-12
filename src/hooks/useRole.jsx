@@ -3,11 +3,13 @@ import UseAxiosSecure from './UseAxiosSecure';
 import UseAuth from './UseAuth';
 
 
+
+
 const useRole = () => {
     const { user, loading: authLoading } = UseAuth();
     const axiosSecure = UseAxiosSecure();
 
-    const { data: role, isLoading: isRoleLoading } = useQuery({
+    const { data: role, isLoading: roleLoading } = useQuery({
 
         queryKey: ['role', user?.email],
 
@@ -22,7 +24,10 @@ const useRole = () => {
         }
     });
 
-    return [role, isRoleLoading];
+    console.log("Role:", role);
+
+
+    return [role, roleLoading];
 };
 
 export default useRole;

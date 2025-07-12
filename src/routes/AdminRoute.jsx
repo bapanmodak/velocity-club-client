@@ -1,19 +1,20 @@
-import React, { Children } from 'react';
-
-import { Navigate } from 'react-router';
+import React from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
 import UseAuth from '../hooks/UseAuth';
 import useRole from '../hooks/useRole';
 
+
 const AdminRoute = ({ children }) => {
     const { user, loading } = UseAuth();
-    const { role, roleLoading } = useRole();
+    const [role, roleLoading] = useRole();  // ✅ Fix destructure
+    const location = useLocation();
 
     if (loading || roleLoading) {
-        return <span className="loading loading-spinner loading-xl"></span>
+        return <span>Loading....</span>;
     }
 
     if (!user || role !== 'admin') {
-        return <Navigate state={{ from: location.pathname }} to="/forbidden"></Navigate>
+        return <Navigate to="/" state={{ from: location }} replace />;
     }
 
     return children;

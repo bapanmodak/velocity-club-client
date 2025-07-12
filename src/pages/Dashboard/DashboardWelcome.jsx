@@ -1,8 +1,9 @@
 import React from 'react';
-import axiosInstance from '../../hooks/UseAuth';
+import UseAuth from '../../hooks/useAuth';
+
 
 const DashboardWelcome = () => {
-    const { user } = axiosInstance();
+    const { user } = UseAuth();
     // const [role] = useRole();
 
     return (
