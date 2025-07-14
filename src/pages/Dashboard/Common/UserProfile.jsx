@@ -4,7 +4,8 @@ import { motion } from 'framer-motion';
 import { FiMail, FiAward, FiCalendar } from 'react-icons/fi';
 
 import UseAxiosSecure from '../../../hooks/UseAxiosSecure';
-import UseAuth from '../../../hooks/useAuth';
+import UseAuth from '../../../hooks/UseAuth';
+
 
 const UserProfile = () => {
     const { user, loading: authLoading } = UseAuth();

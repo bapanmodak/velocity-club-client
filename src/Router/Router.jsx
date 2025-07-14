@@ -54,12 +54,13 @@ export const router = createBrowserRouter(
                 </PrivateRoute>
             ),
             children: [
+                // {
+                //     index: true,
+                //     element: <DashboardWelcome />
+                // },
                 {
+                    // path: "myProfile",
                     index: true,
-                    element: <DashboardWelcome />
-                },
-                {
-                    path: "myProfile",
                     element: <UserProfile />
                 },
                 {

@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-
 import Swal from 'sweetalert2';
 import Modal from 'react-modal';
 import { useForm } from 'react-hook-form';
@@ -9,8 +8,7 @@ import { FiPlus, FiEdit, FiTrash2 } from 'react-icons/fi';
 import UseAxiosSecure from '../../../../../hooks/UseAxiosSecure';
 import Button from '../../../../../components/Shared/Button';
 
-
-// Modal-er jonno custom style
+// Modal custom style
 const customModalStyles = {
     content: {
         top: '50%',
@@ -23,20 +21,22 @@ const customModalStyles = {
         background: 'transparent',
     },
     overlay: {
-        backgroundColor: 'rgba(0, 0, 0, 0.75)'
-    }
+        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    },
 };
 
 const ManageCourtsPage = () => {
     const axiosSecure = UseAxiosSecure();
     const queryClient = useQueryClient();
 
-    // Modal ebong form-er jonno state
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [selectedCourt, setSelectedCourt] = useState(null);
+    // REMOVED: No longer need separate state for slots
+    // const [selectedSlots, setSelectedSlots] = useState([]);
+
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
 
-    // Data Fetching: Shob court-er data ana
+    // Fetch courts
     const { data: courts = [], isLoading } = useQuery({
         queryKey: ['all-courts'],
         queryFn: async () => {
@@ -45,7 +45,7 @@ const ManageCourtsPage = () => {
         }
     });
 
-    // Mutation: Notun court add kora
+    // Add court
     const addMutation = useMutation({
         mutationFn: async (newCourt) => axiosSecure.post('/courts', newCourt),
         onSuccess: () => {
@@ -55,7 +55,7 @@ const ManageCourtsPage = () => {
         }
     });
 
-    // Mutation: Court update kora
+    // Update court
     const updateMutation = useMutation({
         mutationFn: async (updatedCourt) => axiosSecure.patch(`/courts/${selectedCourt._id}`, updatedCourt),
         onSuccess: () => {
@@ -65,7 +65,7 @@ const ManageCourtsPage = () => {
         }
     });
 
-
+    // Delete court
     const deleteMutation = useMutation({
         mutationFn: async (courtId) => axiosSecure.delete(`/courts/${courtId}`),
         onSuccess: () => {
@@ -74,26 +74,36 @@ const ManageCourtsPage = () => {
         }
     });
 
-    // Modal open/close functions
+    // MODIFIED: Simplified the openModal function
     const openModal = (court = null) => {
         setSelectedCourt(court);
         if (court) {
-
-            reset({ ...court, availableSlots: court.availableSlots.join(', ') });
+            // react-hook-form's reset will handle all fields, including availableSlots
+            reset(court);
         } else {
-            reset({ name: '', type: '', image: '', pricePerSession: '', availableSlots: '' });
+            // Reset with default empty values
+            reset({
+                name: '',
+                type: '',
+                image: '',
+                pricePerSession: '',
+                availableSlots: [], // Set default for multi-select
+            });
         }
         setModalIsOpen(true);
     };
+
     const closeModal = () => setModalIsOpen(false);
 
+    // REMOVED: handleSlotChange is no longer needed
+    // const handleSlotChange = (e) => { ... };
 
+    // MODIFIED: Simplified the onSubmit function
     const onSubmit = (data) => {
-
+        // The 'data' object from handleSubmit now contains 'availableSlots'
         const formattedData = {
             ...data,
             pricePerSession: parseFloat(data.pricePerSession),
-            availableSlots: data.availableSlots.split(',').map(s => s.trim())
         };
 
         if (selectedCourt) {
@@ -120,21 +130,22 @@ const ManageCourtsPage = () => {
 
     return (
         <div>
-            {/* Page Header */}
+            {/* Header */}
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl font-bold font-display text-text">Manage Courts</h1>
-                <Button onClick={() => openModal()} className="flex items-center gap-2">
-                    <FiPlus /> Add New Court
+                <h1 className="text-3xl font-bold text-text">Manage Courts</h1>
+                <Button onClick={() => openModal()} className="flex gap-2 ">
+                    <FiPlus size={22} className='inline-block' /> Add New Court
                 </Button>
             </div>
 
-            {/* Courts Grid */}
+            {/* Court Cards */}
             <motion.div
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-                initial="hidden" animate="visible"
+                initial="hidden"
+                animate="visible"
                 variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
             >
-                {courts.map(court => (
+                {courts.map((court) => (
                     <motion.div
                         key={court._id}
                         variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
@@ -154,20 +165,93 @@ const ManageCourtsPage = () => {
                 ))}
             </motion.div>
 
-            {/* Add/Edit Modal */}
-            <Modal isOpen={modalIsOpen} onRequestClose={closeModal} style={customModalStyles} contentLabel="Court Form Modal">
-                <form onSubmit={handleSubmit(onSubmit)} className="bg-background dark:bg-gray-800 p-8 rounded-lg w-full max-w-lg">
-                    <h2 className="text-2xl font-bold mb-6 text-text">{selectedCourt ? 'Edit Court' : 'Add New Court'}</h2>
-                    <div className="space-y-4">
-                        <input {...register("name", { required: true })} placeholder="Court Name" className="input input-bordered w-full" />
-                        <input {...register("type", { required: true })} placeholder="Court Type (e.g., Tennis)" className="input input-bordered w-full" />
-                        <input {...register("image", { required: true })} placeholder="Image URL" className="input input-bordered w-full" />
-                        <input {...register("pricePerSession", { required: true })} type="number" placeholder="Price Per Session" className="input input-bordered w-full" />
-                        <textarea {...register("availableSlots", { required: true })} placeholder="Available Slots (comma separated, e.g., 9-10 AM, 10-11 AM)" className="textarea textarea-bordered w-full"></textarea>
+            {/* Modal */}
+            <Modal
+                isOpen={modalIsOpen}
+                onRequestClose={closeModal}
+                style={customModalStyles}
+                contentLabel="Court Form Modal"
+                ariaHideApp={false}
+            >
+                <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-xl w-full max-w-xl mx-auto transition-all duration-300"
+                >
+                    <h2 className="text-3xl font-semibold mb-6 text-center text-gray-800 dark:text-white">
+                        {selectedCourt ? 'Edit Court' : 'Add New Court'}
+                    </h2>
+
+                    <div className="space-y-5">
+                        <input
+                            {...register("name", { required: "Court name is required" })}
+                            placeholder="Court Name"
+                            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition"
+                        />
+                        {/* ADDED: Error message display */}
+                        {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
+
+                        <input
+                            {...register("type", { required: "Court type is required" })}
+                            placeholder="Court Type (e.g., Tennis)"
+                            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition"
+                        />
+                        {errors.type && <p className="text-red-500 text-sm mt-1">{errors.type.message}</p>}
+
+                        <input
+                            {...register("image", { required: "Image URL is required" })}
+                            placeholder="Image URL"
+                            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition"
+                        />
+                        {errors.image && <p className="text-red-500 text-sm mt-1">{errors.image.message}</p>}
+
+                        <input
+                            {...register("pricePerSession", { required: "Price is required" })}
+                            type="number"
+                            placeholder="Price Per Session"
+                            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition"
+                        />
+                        {errors.pricePerSession && <p className="text-red-500 text-sm mt-1">{errors.pricePerSession.message}</p>}
+
+                        {/* Available Slots Multi-select */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Available Slots
+                            </label>
+                            {/* MODIFIED: The select element is now registered with react-hook-form */}
+                            <select
+                                multiple
+                                {...register("availableSlots", { required: "Please select at least one slot" })}
+                                className="w-full h-40 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-900 text-gray-800 dark:text-white"
+                            >
+                                <option value="06:00 AM - 07:00 AM">06:00 AM - 07:00 AM</option>
+                                <option value="07:00 AM - 08:00 AM">07:00 AM - 08:00 AM</option>
+                                <option value="08:00 AM - 09:00 AM">08:00 AM - 09:00 AM</option>
+                                <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+                                <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                                <option value="05:00 PM - 06:00 PM">05:00 PM - 06:00 PM</option>
+                                <option value="06:00 PM - 07:00 PM">06:00 PM - 07:00 PM</option>
+                                <option value="07:00 PM - 08:00 PM">07:00 PM - 08:00 PM</option>
+                                <option value="08:00 PM - 09:00 PM">08:00 PM - 09:00 PM</option>
+                                <option value="09:00 PM - 10:00 PM">09:00 PM - 10:00 PM</option>
+                            </select>
+                            {errors.availableSlots && <p className="text-red-500 text-sm mt-1">{errors.availableSlots.message}</p>}
+                        </div>
                     </div>
-                    <div className="flex justify-end gap-4 mt-6">
-                        <Button type="button" onClick={closeModal} variant="ghost" className="text-text">Cancel</Button>
-                        <Button type="submit">Save</Button>
+
+                    <div className="flex justify-end items-center gap-4 mt-8">
+                        <button
+                            type="button"
+                            onClick={closeModal}
+                            className="px-5 py-2.5 rounded-lg border border-gray-400 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            className="px-6 py-2.5 rounded-lg bg-primary text-white font-medium hover:bg-primary-dark transition"
+                        >
+                            Save
+                        </button>
                     </div>
                 </form>
             </Modal>

@@ -28,7 +28,7 @@ const Sidebar = () => {
     );
 
     const userLinks = (
-        <li><NavLink to="/dashboard/myBookings" className={navLinkClass}><FiClipboard /> My Bookings</NavLink></li>
+        <li><NavLink to="/dashboard/myBookings" className={navLinkClass}><FiClipboard /> Pending Bookings</NavLink></li>
     );
 
     const memberLinks = (
