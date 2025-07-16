@@ -27,6 +27,7 @@ import ContactPage from '../pages/ContactUsPage.jsx';
 import BlogPage from '../pages/BlogPage.jsx';
 import ErrorPage from '../components/Shared/ErrorPage.jsx';
 import AdminProfile from '../pages/Dashboard/DashBoardHome/Admin/AdminProfile.jsx';
+import ManageConfirmBookings from '../pages/Dashboard/DashBoardHome/Admin/ManageConfirmBookings.jsx';
 
 
 export const router = createBrowserRouter(
@@ -113,6 +114,10 @@ export const router = createBrowserRouter(
                 {
                     path: "manageUsers",
                     element: <AdminRoute><ManageUsersPage /></AdminRoute>
+                },
+                {
+                    path: "manageConfirmBookings",
+                    element: <AdminRoute><ManageConfirmBookings /></AdminRoute>
                 },
                 {
                     path: "announcement",

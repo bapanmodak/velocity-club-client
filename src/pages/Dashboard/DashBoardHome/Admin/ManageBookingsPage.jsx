@@ -33,7 +33,7 @@ const ManageBookingsPage = () => {
         },
         onSuccess: (data, variables) => {
             Swal.fire('Success!', `Booking has been ${variables.status}.`, 'success');
-            queryClient.invalidateQueries({ queryKey: ['pendingBookings'] });
+            queryClient.invalidateQueries({ queryKey: ['MyPendingBookings'] });
         },
         onError: (err) => {
             Swal.fire('Error!', err.message || 'Failed to update status.', 'error');

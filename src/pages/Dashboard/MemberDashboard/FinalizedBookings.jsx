@@ -33,16 +33,15 @@ import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import { LoadingSpinner } from '../../../components/Shared/LoadingSpinner';
 
 const FinalizedBookings = () => {
-    const { user } = useAuth(); // sothik hook call
+    const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
 
     // User-er shob booking fetch kora
     const { data: myBookings = [], isLoading, error } = useQuery({
-        queryKey: ['my-bookings', user?.email], // user-er email key-te thakbe
-        enabled: !!user?.email, // user load howar por-i shudhu API call hobe
+        queryKey: ['my-bookings', user?.email],
+        enabled: !!user?.email,
         queryFn: async () => {
-            // Backend-e path hobe '/my-bookings'
-            const res = await axiosSecure.get('/bookings');
+            const res = await axiosSecure.get(`/bookings?email=${user.email}`);
             return res.data;
         }
     });

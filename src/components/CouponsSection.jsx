@@ -220,7 +220,7 @@ const CouponsSection = () => {
                                 className="flex flex-col rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300"
                             >
                                 <div className={`p-8 ${styles.bgColor} ${styles.textColor} flex-grow`}>
-                                    <h3 className="text-4xl font-extrabold font-display">{coupon.discount}</h3>
+                                    <h3 className="text-4xl font-extrabold font-display">{coupon.discount} % off</h3>
                                     <p className="mt-2 text-xl font-semibold">{coupon.title}</p>
                                 </div>
                                 <div className="bg-background dark:bg-gray-800 p-4 border-t-4 border-dashed border-gray-400">
