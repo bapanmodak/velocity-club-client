@@ -3,7 +3,7 @@ import logo from '../../assets/logo.png';
 import { IoMdClose, IoMdMenu } from 'react-icons/io';
 import { Link, NavLink, useNavigate } from 'react-router';
 import Button from '../Shared/Button';
-import axiosInstance from '../../hooks/UseAuth';
+import axiosInstance from '../../hooks/useAuth';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import Modal from 'react-modal';
@@ -25,9 +25,9 @@ const NavBar = () => {
     const links = <>
         <li> <NavLink to="/"> Home </NavLink> </li>
         <li> <NavLink to="/courts"> Courts</NavLink> </li>
-        <li> <NavLink> About </NavLink> </li>
-        <li> <NavLink> Contact </NavLink> </li>
-        <li> <NavLink> Blog </NavLink> </li>
+        <li> <NavLink to="/about"> About </NavLink> </li>
+        <li> <NavLink to='contactUs'> Contact </NavLink> </li>
+        <li> <NavLink to='/blog'> Blog </NavLink> </li>
     </>
 
 

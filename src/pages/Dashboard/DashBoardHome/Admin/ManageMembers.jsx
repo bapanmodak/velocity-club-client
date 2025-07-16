@@ -3,10 +3,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
 import { motion } from 'framer-motion';
 import { FiSearch, FiTrash2 } from 'react-icons/fi';
-import UseAxiosSecure from '../../../../hooks/UseAxiosSecure';
+import useAxiosSecure from '../../../../hooks/useAxiosSecure';
+import { LoadingSpinner } from '../../../../components/Shared/LoadingSpinner';
 
 const ManageMembers = () => {
-    const axiosSecure = UseAxiosSecure();
+    const axiosSecure = useAxiosSecure();
     const queryClient = useQueryClient();
     const [searchTerm, setSearchTerm] = useState('');
 
@@ -60,7 +61,7 @@ const ManageMembers = () => {
             });
     }, [users, searchTerm]);
 
-    if (isLoading) return <p className="text-center mt-10">Loading members...</p>;
+    if (isLoading) return <LoadingSpinner />;
     if (error) return <p className="text-red-500 mt-10 text-center">Error: {error.message}</p>;
 
     return (

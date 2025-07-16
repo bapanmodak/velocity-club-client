@@ -1,13 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
-import UseAxiosSecure from '../../../hooks/UseAxiosSecure';
-import UseAuth from '../../../hooks/UseAuth';
+import useAxiosSecure from '../../../hooks/useAxiosSecure';
+import useAuth from '../../../hooks/useAuth';
 import Swal from 'sweetalert2';
 import { toast } from 'react-toastify';
+import { LoadingSpinner } from '../../../components/Shared/LoadingSpinner';
 
 const PendingBookings = () => {
-    const { user } = UseAuth();
-    const axiosSecure = UseAxiosSecure();
+    const { user } = useAuth();
+    const axiosSecure = useAxiosSecure();
 
     const { data: bookings = [], refetch, isLoading } = useQuery({
         queryKey: ["pending-bookings", user.email],
@@ -46,14 +47,14 @@ const PendingBookings = () => {
     };
 
     if (isLoading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-                <div className="text-center">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-                    <p className="text-gray-600 text-lg">Loading pending bookings...</p>
-                </div>
-            </div>
-        );
+        return <LoadingSpinner />
+        // <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+        //     <div className="text-center">
+        //         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+        //         <p className="text-gray-600 text-lg">Loading pending bookings...</p>
+        //     </div>
+        // </div>
+
     }
 
     return (

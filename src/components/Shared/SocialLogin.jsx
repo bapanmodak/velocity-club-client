@@ -1,12 +1,12 @@
 import { FcGoogle } from 'react-icons/fc';
 import { useLocation, useNavigate } from 'react-router';
-import UseAuth from '../../hooks/UseAuth';
-import useAxios from '../../hooks/UseAxios';
+import useAuth from '../../hooks/useAuth';
+import useAxios from '../../hooks/useAxios';
 
 
 const SocialLogin = () => {
 
-  const { signInGoogle } = UseAuth();
+  const { signInGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from || "/";

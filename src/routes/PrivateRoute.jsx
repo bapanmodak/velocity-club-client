@@ -1,13 +1,14 @@
 import React from 'react';
-import axiosInstance from '../hooks/UseAuth';
+import axiosInstance from '../hooks/useAuth';
 import { Navigate } from 'react-router';
+import { LoadingSpinner } from '../components/Shared/LoadingSpinner';
 
 const PrivateRoute = ({ children }) => {
 
     const { user, loading } = axiosInstance();
 
     if (loading) {
-        return <p>Loading.....</p>
+        return <LoadingSpinner />
     }
 
     if (!user) {

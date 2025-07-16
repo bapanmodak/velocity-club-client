@@ -1,9 +1,9 @@
 import React from 'react';
-import UseAuth from '../../hooks/useAuth';
+import useAuth from '../../hooks/useAuth';
 
 
 const DashboardWelcome = () => {
-    const { user } = UseAuth();
+    const { user } = useAuth();
     // const [role] = useRole();
 
     return (

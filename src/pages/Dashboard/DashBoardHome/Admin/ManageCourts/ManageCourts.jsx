@@ -5,8 +5,9 @@ import Modal from 'react-modal';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import { FiPlus, FiEdit, FiTrash2 } from 'react-icons/fi';
-import UseAxiosSecure from '../../../../../hooks/UseAxiosSecure';
+import useAxiosSecure from '../../../../../hooks/useAxiosSecure';
 import Button from '../../../../../components/Shared/Button';
+import { LoadingSpinner } from '../../../../../components/Shared/LoadingSpinner';
 
 // Modal custom style
 const customModalStyles = {
@@ -26,7 +27,7 @@ const customModalStyles = {
 };
 
 const ManageCourtsPage = () => {
-    const axiosSecure = UseAxiosSecure();
+    const axiosSecure = useAxiosSecure();
     const queryClient = useQueryClient();
 
     const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -126,7 +127,7 @@ const ManageCourtsPage = () => {
         });
     };
 
-    if (isLoading) return <p className="text-center mt-10">Loading...</p>;
+    if (isLoading) return <LoadingSpinner />;
 
     return (
         <div>

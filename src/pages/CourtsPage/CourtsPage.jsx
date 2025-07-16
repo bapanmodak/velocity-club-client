@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import CourtsCard from './CourtsCard';
 import Pagination from '../../components/Shared/Pagination';
 import { useQuery } from '@tanstack/react-query';
-import useAxios from '../../hooks/UseAxios';
+import useAxios from '../../hooks/useAxios';
+import { LoadingSpinner } from '../../components/Shared/LoadingSpinner';
 
 const CourtsPage = () => {
     const [currentPage, setCurrentPage] = useState(1);
@@ -17,7 +18,7 @@ const CourtsPage = () => {
         }
     });
 
-    if (isLoading) return <p className="text-center">Loading...</p>;
+    if (isLoading) return <LoadingSpinner />;
     if (error) return <p className="text-center text-red-500">Error: {error.message}</p>;
 
     // Pagination Logic

@@ -5,12 +5,12 @@
 // import Button from '../components/Shared/Button';
 // import { useForm } from 'react-hook-form';
 // import SocialLogin from '../components/Shared/SocialLogin';
-// import useAxios from '../hooks/UseAxios';
-// import UseAuth from '../hooks/UseAuth';
+// import useAxios from '../hooks/useAxios';
+// import useAuth from '../hooks/useAuth';
 
 
 // const RegisterPage = () => {
-//     const { createUser, updateUser } = UseAuth();
+//     const { createUser, updateUser } = useAuth();
 //     const navigate = useNavigate();
 //     const { register, handleSubmit, formState: { errors } } = useForm();
 //     const axiosInstance = useAxios();
@@ -193,13 +193,13 @@ import Swal from 'sweetalert2';
 import Button from '../components/Shared/Button';
 import { useForm } from 'react-hook-form';
 import SocialLogin from '../components/Shared/SocialLogin';
-import useAxios from '../hooks/UseAxios';
-import UseAuth from '../hooks/useAuth';
+import useAxios from '../hooks/useAxios';
+import useAuth from '../hooks/useAuth';
 
 
 
 const RegisterPage = () => {
-    const { createUser, updateUser } = UseAuth();
+    const { createUser, updateUser } = useAuth();
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors } } = useForm();
     const axiosInstance = useAxios();

@@ -8,14 +8,14 @@ import Button from '../../components/Shared/Button';
 import { useLocation, useNavigate } from 'react-router';
 import { motion } from 'framer-motion';
 import Swal from 'sweetalert2';
-import UseAxiosSecure from '../../hooks/UseAxiosSecure';
-import UseAuth from '../../hooks/UseAuth';
+import useAxiosSecure from '../../hooks/useAxiosSecure';
+import useAuth from '../../hooks/useAuth';
 
 
 
 
 const CourtsCard = ({ court }) => {
-    const { user } = UseAuth();
+    const { user } = useAuth();
     const navigate = useNavigate();
     const { name, type, image, pricePerSession, availableSlots } = court;
     const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -23,7 +23,7 @@ const CourtsCard = ({ court }) => {
     const [totalPrice, setTotalPrice] = useState(0);
     const { register, handleSubmit, formState: { errors }, setValue } = useForm();
     const [selectTimeSlot, setSelectTimeSlot] = useState("");
-    const axiosSecure = UseAxiosSecure();
+    const axiosSecure = useAxiosSecure();
     const location = useLocation();
     const from = location.state?.from || "/"
 

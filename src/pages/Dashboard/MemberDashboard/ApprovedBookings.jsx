@@ -2,17 +2,18 @@ import React from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import Swal from 'sweetalert2';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiCalendar, FiClock, FiTag, FiCreditCard, FiXCircle, FiCheckCircle } from 'react-icons/fi';
 import Button from '../../../components/Shared/Button';
-import UseAxiosSecure from '../../../hooks/UseAxiosSecure';
-import UseAuth from '../../../hooks/UseAuth';
+import useAxiosSecure from '../../../hooks/useAxiosSecure';
+import useAuth from '../../../hooks/useAuth';
 import { FaRupeeSign } from 'react-icons/fa';
+import { LoadingSpinner } from '../../../components/Shared/LoadingSpinner';
 
 const ApprovedBookingsPage = () => {
-    const axiosSecure = UseAxiosSecure();
-    const { user } = UseAuth();
+    const axiosSecure = useAxiosSecure();
+    const { user } = useAuth();
     const navigate = useNavigate();
     const queryClient = useQueryClient();
 
@@ -47,6 +48,11 @@ const ApprovedBookingsPage = () => {
         }
     });
 
+    const handlePay = (id) => {
+        console.log(id);
+        navigate(`/dashboard/paymentPage/${id}`)
+    }
+
     const handleCancel = (bookingId) => {
         Swal.fire({
             title: 'Are you sure?',
@@ -65,8 +71,8 @@ const ApprovedBookingsPage = () => {
 
     // 3. Shudhu approved booking-guloke filter kora
     const approvedBookings = myBookings.filter(booking => booking.status === 'approved');
-
-    if (isLoading) return <p className="text-center mt-10">Loading your approved bookings...</p>;
+    console.log(approvedBookings);
+    if (isLoading) return <LoadingSpinner />;
     if (error) return <p className="text-red-500 mt-10 text-center">Error: {error.message}</p>;
 
     return (
@@ -112,7 +118,7 @@ const ApprovedBookingsPage = () => {
                             {/* Card Footer with Actions */}
                             <div className="p-4 bg-gray-50 dark:bg-gray-800/50 border-t dark:border-gray-700 flex gap-2">
                                 <Button
-                                    onClick={() => navigate('/payment', { state: { bookingInfo: booking } })}
+                                    onClick={() => handlePay(booking._id)}
                                     className="w-full" variant="primary"
                                 >
                                     <span className="flex items-center justify-center gap-2"><FiCreditCard /> Pay Now</span>

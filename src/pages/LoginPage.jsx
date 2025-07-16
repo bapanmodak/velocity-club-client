@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Swal from 'sweetalert2';
-import axiosInstance from '../hooks/UseAuth';
+import axiosInstance from '../hooks/useAuth';
 import Button from '../components/Shared/Button';
 import { useForm } from 'react-hook-form';
 import SocialLogin from '../components/Shared/SocialLogin';

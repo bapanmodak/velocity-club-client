@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import React, { useState, useMemo } from 'react';
 import { Search, Users, Trash2 } from 'lucide-react';
-import UseAxiosSecure from '../../../../hooks/UseAxiosSecure';
+import useAxiosSecure from '../../../../hooks/useAxiosSecure';
+import { LoadingSpinner } from '../../../../components/Shared/LoadingSpinner';
 
 const ManageUsersPage = () => {
-    const axiosSecure = UseAxiosSecure();
+    const axiosSecure = useAxiosSecure();
     const [searchTerm, setSearchTerm] = useState('');
 
 
@@ -42,7 +43,7 @@ const ManageUsersPage = () => {
         }
     };
 
-    if (isLoading) return <p className="text-center mt-10">Loading users...</p>;
+    if (isLoading) return <LoadingSpinner />;
     if (isError) return <p className="text-red-500 mt-10 text-center">Error: {error.message}</p>;
 
     return (
