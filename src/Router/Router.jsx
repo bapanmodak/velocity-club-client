@@ -123,10 +123,6 @@ export const router = createBrowserRouter(
                     path: "announcement",
                     element: <Announcement />
                 },
-                // {
-                //     path: "manageUsers",
-                //     element: <ManageUsersPage />
-                // },
                 {
                     path: "approveBookings",
                     element: <ApprovedBookings />

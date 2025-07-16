@@ -1,28 +1,3 @@
-// import React from 'react';
-// import { Navigate, useLocation } from 'react-router-dom';
-// import useAuth from '../hooks/useAuth';
-// import useRole from '../hooks/useRole';
-
-
-// const AdminRoute = ({ children }) => {
-//     const { user, loading } = useAuth();
-//     const [role, roleLoading] = useRole();  // ✅ Fix destructure
-//     const location = useLocation();
-
-//     if (loading || roleLoading) {
-//         return <span>Loading....</span>;
-//     }
-
-//     if (!user || role !== 'admin') {
-//         return <Navigate state={{ from: location }} to="/" />;
-//     }
-
-//     return children;
-// };
-
-// export default AdminRoute;
-
-
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';

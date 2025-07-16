@@ -1,29 +1,3 @@
-// import React from 'react';
-// import useAuth from '../../../hooks/useAuth';
-// import useAxiosSecure from '../../../hooks/useAxiosSecure';
-// import { useQuery } from '@tanstack/react-query';
-
-// const FinalizedBookings = () => {
-//     const { user } = useAuth();
-//     const axiosSecure = useAxiosSecure();
-
-//     const { data: finalizedBookings = [] } = useQuery({
-//         queryKey: ["payment done"],
-//         queryFn: async () => {
-//             const res = await axiosSecure.get(`/bookings?email=${user.email}`, user.email);
-//             return res.send;
-//         }
-//     })
-//     console.log(finalizedBookings);
-//     return (
-//         <div>
-//             hello
-//         </div>
-//     );
-// };
-
-// export default FinalizedBookings;
-
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';

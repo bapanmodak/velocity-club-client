@@ -1,12 +1,11 @@
 import React from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { motion } from 'framer-motion';
-import { FiMapPin, FiPhone, FiMail } from 'react-icons/fi'; // react-icons theke icon
+import { FiMapPin, FiPhone, FiMail } from 'react-icons/fi';
 import Button from './Shared/Button';
 
 const Location = () => {
-    // Apnar club-er location-er latitude o longitude
-    // Ami Cooch Behar-er ekta sample location bebohar korchi
+
     const position = [26.3275, 89.4545];
     const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${position[0]},${position[1]}`;
 

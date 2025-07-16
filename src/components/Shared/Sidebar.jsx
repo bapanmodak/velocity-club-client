@@ -54,7 +54,7 @@ const Sidebar = () => {
     );
 
     return (
-        <div className="flex flex-col h-full bg-gray-800 text-gray-300">
+        <div className="flex flex-col h-full bg-gray-800 text-gray-300 fixed">
             {/* Logo */}
             <div className="p-4 border-b border-gray-700">
                 <Link to="/" className="flex items-center gap-2">

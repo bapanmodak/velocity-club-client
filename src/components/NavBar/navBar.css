@@ -1,0 +1,323 @@
+/* ===== MODERN NAVBAR CSS ===== */
+
+/* Base Navigation Link Styles */
+.nav-link {
+    position: relative;
+    display: inline-block;
+    padding: 12px 20px;
+    color: #1e2a78;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Hover Effect */
+.nav-link:hover {
+    color: #3b82f6;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.1));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+}
+
+/* Active State - Main Effect */
+.nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Active State - Animated Underline */
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-link.active::before {
+    width: 80%;
+}
+
+/* Glowing Effect for Active Link */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 12px;
+    z-index: -1;
+    opacity: 0.8;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+    100% {
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    }
+}
+
+/* Ripple Effect on Click */
+.nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    transition: width 0.3s, height 0.3s;
+    pointer-events: none;
+}
+
+.nav-link:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Responsive Mobile Active State */
+@media (max-width: 768px) {
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding: 16px 20px;
+        margin: 4px 0;
+        border-radius: 8px;
+    }
+    
+    .nav-link.active {
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        color: white;
+        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        transform: translateX(8px);
+    }
+    
+    .nav-link.active::before {
+        display: none;
+    }
+    
+    /* Mobile Left Border Effect */
+    .nav-link::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 0;
+        background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link.active::before {
+        width: 4px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .nav-link {
+        color: #cbd5e1;
+    }
+    
+    .nav-link:hover {
+        color: #60a5fa;
+        background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(168, 85, 247, 0.1));
+    }
+    
+    .nav-link.active {
+        color: #ffffff;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+}
+
+/* Alternative Style - Pill Active Effect */
+.nav-link-pill {
+    position: relative;
+    display: inline-block;
+    padding: 10px 24px;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    background: transparent;
+    border: 2px solid transparent;
+}
+
+.nav-link-pill:hover {
+    color: #3b82f6;
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.nav-link-pill.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-color: transparent;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+/* Alternative Style - Minimal Underline Effect */
+.nav-link-minimal {
+    position: relative;
+    display: inline-block;
+    padding: 12px 16px;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link-minimal::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    transition: width 0.3s ease;
+}
+
+.nav-link-minimal:hover {
+    color: #3b82f6;
+}
+
+.nav-link-minimal.active {
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.nav-link-minimal.active::after {
+    width: 100%;
+}
+
+/* Alternative Style - Tab Effect */
+.nav-link-tab {
+    position: relative;
+    display: inline-block;
+    padding: 12px 20px;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s ease;
+    margin-bottom: 2px;
+}
+
+.nav-link-tab:hover {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.nav-link-tab.active {
+    color: #3b82f6;
+    background: #ffffff;
+    border-bottom: 3px solid #3b82f6;
+    margin-bottom: 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Animation for Active State Change */
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.nav-link.active {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Pulsing Effect for Active Link */
+.nav-link.active {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+/* Smooth Gradient Animation */
+.nav-link.active {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+    background-size: 200% 200%;
+    animation: gradientMove 3s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Glass Effect for Active Link */
+.nav-link-glass.active {
+    background: rgba(59, 130, 246, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.2);
+}
+
+/* Neon Effect */
+.nav-link-neon.active {
+    color: #3b82f6;
+    text-shadow: 0 0 10px #3b82f6, 0 0 20px #3b82f6, 0 0 30px #3b82f6;
+    border: 2px solid #3b82f6;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    animation: neonGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes neonGlow {
+    from {
+        text-shadow: 0 0 10px #3b82f6, 0 0 20px #3b82f6, 0 0 30px #3b82f6;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    }
+    to {
+        text-shadow: 0 0 20px #3b82f6, 0 0 30px #3b82f6, 0 0 40px #3b82f6;
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
+    }
+}

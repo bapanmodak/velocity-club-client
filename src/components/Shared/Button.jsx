@@ -7,27 +7,23 @@ const Button = ({
     size = 'md',
     disabled = false,
     type = 'button',
-    className = '' // Extra class jog korar jonno
+    className = ''
 }) => {
 
-    // Shob button-er jonno common style
     const baseStyle = 'font-bold cursor-pointer rounded-lg focus:outline-none focus:shadow-outline transition-transform transform hover:scale-105 duration-300 inline-block';
 
-    // Rong-er jonno alada style
     const variantStyles = {
         primary: 'bg-primary text-background',
-        accent: 'bg-accent text-white', // ধরে নিচ্ছি আপনার accent color আছে
+        accent: 'bg-accent text-white',
         ghost: 'bg-transparent text-primary hover:bg-gray-200 dark:hover:bg-gray-700',
     };
 
-    // Size-er jonno alada style
     const sizeStyles = {
         sm: 'py-2 px-4 text-sm',
         md: 'py-3 px-6 text-base',
         lg: 'py-4 px-8 text-lg',
     };
 
-    // Shob class-ke eksathe kora
     const combinedClasses = [
         baseStyle,
         variantStyles[variant] || variantStyles.primary,

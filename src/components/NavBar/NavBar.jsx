@@ -7,6 +7,7 @@ import axiosInstance from '../../hooks/useAuth';
 import { toast } from 'react-toastify';
 import { motion, AnimatePresence } from 'framer-motion';
 import Modal from 'react-modal';
+import "./navBar.css"
 
 
 
@@ -23,12 +24,58 @@ const NavBar = () => {
         }
     }, [user]);
     const links = <>
-        <li> <NavLink to="/"> Home </NavLink> </li>
-        <li> <NavLink to="/courts"> Courts</NavLink> </li>
-        <li> <NavLink to="/about"> About </NavLink> </li>
-        <li> <NavLink to='contactUs'> Contact </NavLink> </li>
-        <li> <NavLink to='/blog'> Blog </NavLink> </li>
-    </>
+        <li>
+            <NavLink
+                to="/"
+                className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                }
+            >
+                Home
+            </NavLink>
+        </li>
+        <li>
+            <NavLink
+                to="/courts"
+                className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                }
+            >
+                Courts
+            </NavLink>
+        </li>
+        <li>
+            <NavLink
+                to="/about"
+                className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                }
+            >
+                About
+            </NavLink>
+        </li>
+        <li>
+            <NavLink
+                to="/contactUs"
+                className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                }
+            >
+                Contact
+            </NavLink>
+        </li>
+        <li>
+            <NavLink
+                to="/blog"
+                className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                }
+            >
+                Blog
+            </NavLink>
+        </li>
+    </>;
+
 
 
     // Sign Out user
