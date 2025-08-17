@@ -73,24 +73,6 @@ const BlogPage = () => {
     return (
         <div className="bg-background dark:bg-gray-900 text-text">
             {/* Hero Section */}
-            {/* <div className="bg-gray-100 dark:bg-gray-800 text-center py-20 md:py-32">
-                <motion.h1
-                    initial={{ y: -50, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.7 }}
-                    className="text-5xl md:text-7xl font-extrabold font-display"
-                >
-                    Our Blog
-                </motion.h1>
-                <motion.p
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.7, delay: 0.2 }}
-                    className="mt-4 text-lg max-w-2xl mx-auto text-text/80"
-                >
-                    Stay updated with the latest news, tips, and stories from the world of sports.
-                </motion.p>
-            </div> */}
 
             <div className="bg-primary text-white text-center py-20 md:py-32">
                 <motion.h1

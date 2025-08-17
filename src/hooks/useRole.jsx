@@ -18,6 +18,6 @@ const useRole = () => {
     });
     console.log(role);
 
-    return { role, roleLoading: authLoading || isRoleLoading }; // ✅ Object return
+    return { role, roleLoading: authLoading || isRoleLoading };
 };
 export default useRole;

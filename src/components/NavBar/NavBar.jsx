@@ -93,8 +93,8 @@ const NavBar = () => {
 
 
     return (
-        <div>
-            <div className=' flex justify-between items-center mx-auto px-4 lg:px-8 py-4 bg-gray-400'>
+        <div className='sticky top-0 z-50 overflow-hidden bg-gray-400'>
+            <div className="flex justify-between items-center  mx-auto px-4 py-4 lg:px-12">
                 <div className="">
                     {/* Logo */}
                     <div className="hidden md:flex gap-1 items-center">

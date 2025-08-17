@@ -40,7 +40,7 @@ const PaymentForm = () => {
     const [error, setError] = useState();
 
     const [coupon, setCoupon] = useState('');
-    const [discount, setDiscount] = useState(0); // in percent
+    const [discount, setDiscount] = useState(0);
     const [couponError, setCouponError] = useState('');
 
     const { data: bookingInfo = [], isPending } = useQuery({

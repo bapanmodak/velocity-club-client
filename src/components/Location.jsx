@@ -29,10 +29,8 @@ const Location = () => {
                     </p>
                 </motion.div>
 
-                {/* Duti column-er jonno container */}
                 <div className="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
 
-                    {/* Bam Diker Column: Thikana o Details */}
                     <motion.div
                         initial={{ x: -100, opacity: 0 }}
                         whileInView={{ x: 0, opacity: 1 }}

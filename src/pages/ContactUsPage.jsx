@@ -8,19 +8,17 @@ import Swal from 'sweetalert2';
 import Button from '../components/Shared/Button';
 
 const ContactPage = () => {
-    // Apnar club-er location-er latitude o longitude
-    const position = [26.3275, 89.4545]; // Sample Cooch Behar coordinates
+    const position = [26.3275, 89.4545];
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
 
     const onSubmit = (data) => {
         console.log("Form Data:", data);
-        // Ekhane backend-e data pathanor logic thakbe
         Swal.fire({
             title: 'Message Sent!',
             text: 'Thank you for contacting us. We will get back to you shortly.',
             icon: 'success',
         });
-        reset(); // Form porishkar kora
+        reset();
     };
 
     return (
